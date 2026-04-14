@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>出欠確認 | 株式会社ビッグオー</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+  background: #f0f3f8;
+  color: #1a2a3a;
+  font-size: 14px;
+}
+
+/* HEADER */
+.site-header {
+  background: linear-gradient(135deg, #0c1c38 0%, #163060 60%, #1c3b7a 100%);
+  padding: 0 28px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 70px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+}
+.logo-area { display: flex; align-items: center; gap: 14px; }
+.logo-svg  { width: 40px; height: 40px; flex-shrink: 0; }
+.logo-company { font-size: 16px; font-weight: bold; color: #fff; letter-spacing: 1px; }
+.logo-tagline { font-size: 11px; color: #94b4d4; letter-spacing: 0.3px; margin-top: 2px; }
+.header-right { display: flex; align-items: center; gap: 18px; }
+.resp-badge { font-size: 13px; color: #94b4d4; display: flex; align-items: center; gap: 4px; }
+.kanji-btn {
+  background: transparent; border: 1.5px solid rgba(148,180,212,0.5);
+  color: #c4d8ec; border-radius: 5px; padding: 7px 16px;
+  font-size: 13px; font-family: inherit; cursor: pointer; font-weight: bold;
+  display: flex; align-items: center; gap: 6px; transition: all 0.15s;
+}
+.kanji-btn:hover { background: rgba(255,255,255,0.1); border-color: #c4d8ec; color: #fff; }
+
+/* MAIN */
+.main { max-width: 920px; margin: 0 auto; padding: 26px 18px 80px; }
+
+/* CARD */
+.card {
+  background: #fff; border-radius: 8px;
+  border: 1px solid #dce4f0;
+  box-shadow: 0 1px 6px rgba(12,28,56,0.07);
+  margin-bottom: 18px; overflow: hidden;
+}
+.card-head {
+  background: linear-gradient(90deg, #0c1c38, #163060);
+  padding: 10px 18px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.card-head-title {
+  font-size: 13px; font-weight: bold; color: #fff;
+  display: flex; align-items: center; gap: 8px;
+}
+.card-head-title::before {
+  content: ''; display: inline-block;
+  width: 3px; height: 13px; background: #5090cc; border-radius: 2px;
+}
+.card-body { padding: 18px 20px; }
+.hint { font-size: 12px; color: #7a90a8; margin-bottom: 12px; }
+
+/* download */
+.download-btn {
+  background: transparent; border: 1px solid rgba(200,216,236,0.45);
+  color: #b8cce0; border-radius: 4px; padding: 5px 12px;
+  font-size: 12px; font-family: inherit; cursor: pointer; transition: all 0.15s;
+}
+.download-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+/* TABLE */
+.result-table { border-collapse: collapse; font-size: 14px; width: 100%; min-width: 400px; }
+.result-table th {
+  background: #edf2f9; border: 1px solid #dce4f0;
+  padding: 9px 14px; text-align: center;
+  font-weight: bold; color: #2a4060; font-size: 15px;
+}
+.result-table td {
+  border: 1px solid #dce4f0; padding: 9px 14px;
+  text-align: center; color: #3a5070;
+}
+.result-table td.date-cell {
+  text-align: left; font-weight: bold;
+  background: #f6f9fd; color: #0c1c38;
+}
+.result-table td.comment-label {
+  text-align: left; font-weight: normal;
+  color: #8a9db5; background: #f6f9fd; font-size: 13px;
+}
+.th-person { color: #1a5090 !important; font-weight: bold !important; font-size: 13px !important; }
+.table-scroll { overflow-x: auto; }
+
+/* CIRCLE BUTTON */
+.circle-btn-wrap { text-align: center; margin-top: 44px; }
+.circle-btn {
+  width: 118px; height: 118px; border-radius: 50%;
+  background: radial-gradient(circle at 38% 38%, #2060a8, #0c1c38);
+  color: #fff; border: none;
+  font-size: 16px; font-weight: bold; font-family: inherit;
+  cursor: pointer; line-height: 1.4; letter-spacing: 0.5px;
+  box-shadow: 0 5px 18px rgba(12,28,56,0.45), inset 0 1px 0 rgba(255,255,255,0.13);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.circle-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(12,28,56,0.5), inset 0 1px 0 rgba(255,255,255,0.16);
+}
+.circle-btn:active { transform: scale(0.97); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="logo-area">
+    <svg class="logo-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M9 20 A13 13 0 0 1 22 7 A16 16 0 0 0 9 20 A16 16 0 0 0 22 33 A13 13 0 0 1 9 20Z" fill="white" opacity="0.85"/>
+      <path d="M15 20 A8 8 0 0 1 23 12 A11 11 0 0 0 15 20 A11 11 0 0 0 23 28 A8 8 0 0 1 15 20Z" fill="white" opacity="0.7"/>
+      <circle cx="28" cy="20" r="4" fill="white" opacity="0.9"/>
+    </svg>
+    <div>
+      <div class="logo-company">株式会社　ビッグオー</div>
+      <div class="logo-tagline">1000年続く　より良い　教育を届ける</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="resp-badge">👥 回答者 <b id="resp-count" style="color:#fff;margin-left:2px">0</b> 名</div>
+    <button class="kanji-btn">✏️ 幹事メニュー</button>
+  </div>
+</header>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="card">
+    <div class="card-head">
+      <div class="card-head-title">出欠席</div>
+      <button class="download-btn" onclick="downloadCSV()">出欠表をダウンロードする</button>
+    </div>
+    <div class="card-body">
+      <p class="hint">・各自の出欠状況を変更するには名前のリンクをクリックしてください。</p>
+      <div class="table-scroll">
+        <table class="result-table" id="result-table"></table>
+      </div>
+    </div>
+  </div>
+
+  <div class="circle-btn-wrap">
+    <button class="circle-btn" onclick="window.location.href='1page.html'">出欠を<br>入力する</button>
+  </div>
+</div>
+
+<script>
+var schedules = ['4/14(火) 19:00〜'];
+var responses = [
+  { name:'園田てすと',  answers:{'4/14(火) 19:00〜':'ng'}, comment:'' },
+  { name:'駒場テスト2', answers:{'4/14(火) 19:00〜':'ok'}, comment:'' },
+  { name:'丸山テスト',  answers:{'4/14(火) 19:00〜':'ok'}, comment:'' },
+];
+
+window.onload = function() {
+  try {
+    var saved = localStorage.getItem('bigo_data');
+    if (saved) { var d = JSON.parse(saved); if (d.schedules) schedules = d.schedules; if (d.responses) responses = d.responses; }
+  } catch(e) {}
+  render();
+};
+
+function render() {
+  document.getElementById('resp-count').textContent = responses.length;
+  var head = '<tr><th>日程</th><th>○</th><th>×</th>';
+  responses.forEach(function(r){ head += '<th class="th-person">'+r.name+'</th>'; });
+  head += '</tr>';
+
+  var body = '';
+  schedules.forEach(function(s) {
+    var ok = responses.filter(function(r){ return r.answers[s]==='ok'; }).length;
+    var ng = responses.filter(function(r){ return r.answers[s]==='ng'; }).length;
+    var row = '<tr><td class="date-cell">'+s+'</td><td>'+ok+'人</td><td>'+ng+'人</td>';
+    responses.forEach(function(r) {
+      var a = r.answers[s]||'';
+      var sym = a==='ok' ? '<span style="color:#1a5090;font-size:20px;font-weight:bold">○</span>'
+              : a==='ng' ? '<span style="color:#0c1c38;font-size:17px;font-weight:bold">×</span>' : '';
+      row += '<td>'+sym+'</td>';
+    });
+    var cc = responses.map(function(r){ return '<td style="font-size:12px;color:#aabcc8;text-align:center">'+(r.comment||'')+'</td>'; }).join('');
+    body += row+'</tr><tr><td class="comment-label">コメント</td><td colspan="2"></td>'+cc+'</tr>';
+  });
+
+  document.getElementById('result-table').innerHTML = '<thead>'+head+'</thead><tbody>'+body+'</tbody>';
+}
+
+function downloadCSV() {
+  var h = ['名前'].concat(schedules).concat(['コメント']);
+  var rows = responses.map(function(r){ return [r.name].concat(schedules.map(function(s){ return r.answers[s]||''; })).concat([r.comment]); });
+  var csv = [h].concat(rows).map(function(r){ return r.join(','); }).join('\n');
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\uFEFF'+csv], {type:'text/csv'}));
+  a.download = '出欠表.csv'; a.click();
+}
+</script>
+</body>
+</html>
